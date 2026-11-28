@@ -8,12 +8,14 @@ from pathlib import Path
 import pytest
 
 from custom_components.homgar_ble.models import (
+    BALDR_327,
     DEFAULT_MODEL,
     HCS701B,
     MODELS,
     HomGarModel,
     model_from_service_info,
 )
+from custom_components.homgar_ble.parser import decode
 
 from .conftest import service_info
 
@@ -65,3 +67,12 @@ def test_model_from_service_info() -> None:
     assert model_from_service_info(service_info()) is HCS701B
     other = service_info(uuid="ffff9191-0000-1000-8000-00805f9b34fb")
     assert model_from_service_info(other) is None
+
+
+def test_baldr_327_decodes_reported_advert() -> None:
+    """Payload from issue #13: 68.7 degF / 62 %, as the app showed."""
+    uuid = "01479191-0000-1000-8000-00805f9b34fb"
+    data = bytes.fromhex("f54e0049157bb7040085af02883eb805e7af02be02e93e42")
+    assert model_from_service_info(service_info(uuid=uuid, data=data)) is BALDR_327
+    readings = decode(data, BALDR_327.fields)
+    assert (readings["temperature"], readings["humidity"]) == (20.4, 62)

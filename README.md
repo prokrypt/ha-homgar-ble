@@ -1,7 +1,7 @@
 # HomGar/RainPoint BLE Thermo-Hygrometer for Home Assistant
 
 Local, cloud-free Home Assistant integration for the Bluetooth-only HomGar / RainPoint / BaldrTherm
-**HCS701B** solar thermo-hygrometer (advertises as `HG`).
+**HCS701B** solar thermo-hygrometer and model 327 thermo-hygrometer (the HCS701B advertises as `HG`).
 
 The sensor broadcasts its readings in BLE advertisements, so temperature and humidity come from passive
 listening, battery status included. When the sensor's advertisement says it wants a sync (after power-on),
@@ -60,8 +60,9 @@ Setting it up offers two ways to pair it:
 ## Tested with
 
 - HCS701B (firmware 14), Home Assistant 2026.10.1, local USB adapter (BlueZ).
+- Model 327 (firmware 15), reported working by a user ([#13](https://github.com/prokrypt/ha-homgar-ble/issues/13)).
 
-Other HomGar BLE sensors that advertise the same service UUID (`0x01469191`, model code 326) may work.
+Other HomGar BLE sensors that advertise the same service UUIDs (`0x01469191`/`0x01479191`, model codes 326/327) may work.
 Reports for other models are welcome; include a few advertisement payloads and the values the app shows.
 
 ## Protocol
