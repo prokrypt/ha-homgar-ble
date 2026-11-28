@@ -8,6 +8,7 @@ Multi-byte integers are little-endian throughout.
 - Local name `HG`.
 - Service data, AD type `0x20` (32-bit UUID), UUID `0x01469191`. On air the UUID is `91 91 | 46 01`:
   the `0x9191` HomGar marker followed by the model code (326 = HCS701B).
+  Model 327 (BaldrTherm, UUID `0x01479191`) sends the same payload and records (user report, issue #13).
 
 Service data payload:
 

@@ -1,7 +1,7 @@
 # HomGar/RainPoint BLE Thermo-Hygrometer for Home Assistant
 
 Local, cloud-free Home Assistant integration for the Bluetooth-only HomGar / RainPoint / BaldrTherm
-**HCS701B** solar thermo-hygrometer and model 327 thermo-hygrometer (advertises as `HG`).
+**HCS701B** solar thermo-hygrometer and model 327 thermo-hygrometer (the HCS701B advertises as `HG`).
 
 The sensor broadcasts its readings in BLE advertisements, so temperature and humidity come from passive
 listening, battery status included. When the sensor's advertisement says it wants a sync (after power-on),
