@@ -7,7 +7,7 @@ service_uuid to the "bluetooth" matchers in manifest.json so HA discovers it.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
@@ -117,7 +117,10 @@ HCS701B = HomGarModel(
     binary_sensors=(BATTERY_LOW,),
 )
 
-MODELS: dict[int, HomGarModel] = {m.code: m for m in (HCS701B,)}
+# Reported in issue #13 (firmware 15): same adverts and records as the HCS701B.
+BALDR_327 = replace(HCS701B, code=327, name="BaldrTherm 327")
+
+MODELS: dict[int, HomGarModel] = {m.code: m for m in (HCS701B, BALDR_327)}
 
 # Entries created before models were recorded are all HCS701B.
 DEFAULT_MODEL = HCS701B
